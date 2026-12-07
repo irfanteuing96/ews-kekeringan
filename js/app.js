@@ -693,18 +693,13 @@
   // Tiap elemen ber-atribut data-bagian ditampilkan hanya bila bagian itu
   // ada di daftar CONFIG.peran[...].bagian. Belum ada login (prototipe).
 
-  const KUNCI_PERAN = "ews-peran-v2"; // v2: tampilan awal kembali ke Petani
   let peranAktif = null;
 
   function siapkanPeran() {
     $("inPeran").innerHTML = K.peran.map((p) => `<option value="${p.kode}">${p.nama}</option>`).join("");
-    let simpanan = null;
-    try { simpanan = localStorage.getItem(KUNCI_PERAN); } catch (e) { /* localStorage tidak tersedia */ }
-    $("inPeran").value = K.peran.some((p) => p.kode === simpanan) ? simpanan : K.peranAwal;
-    $("inPeran").addEventListener("change", () => {
-      try { localStorage.setItem(KUNCI_PERAN, $("inPeran").value); } catch (e) { /* abaikan */ }
-      terapkanPeran();
-    });
+    // Selalu mulai sebagai Petani (CONFIG.peranAwal) setiap halaman dibuka; peran tidak diingat.
+    $("inPeran").value = K.peranAwal;
+    $("inPeran").addEventListener("change", terapkanPeran);
     terapkanPeran();
   }
 
