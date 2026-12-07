@@ -9,6 +9,7 @@
   const R = window.Rumus;
   const f = R.formatAngka;
   const $ = (id) => document.getElementById(id);
+  const I = window.IKON; // ikon garis (js/ikon.js)
 
   // Geser tahun data (2022–2023 → 2026–2027). Nilai data tidak berubah, hanya label waktunya.
   const DATA = window.DATA_HAZARD.map((d) => ({
@@ -200,7 +201,7 @@
     $("ringkasHujan").textContent = f(total("p_rf"), 0);
     const saran = R.cariWaktuTanam(DATA, keadaan.indeksTanam);
     $("ringkasHujanKet").innerHTML = `observasi ${f(total("p_obs"), 0)} mm · ET₀ prediksi ${f(total("et0_rf"), 0)} mm<br>` +
-      (saran ? `🌱 Hujan cukup untuk tanam mulai <b>${saran}</b>` : "🌱 Belum ada 2 dasarian berturut-turut ≥ 50 mm");
+      (saran ? `${I.tunas} Hujan cukup untuk tanam mulai <b>${saran}</b>` : `${I.tunas} Belum ada 2 dasarian berturut-turut ≥ 50 mm`);
   }
 
   // ===================================================================
@@ -282,14 +283,14 @@
       $("panelDetail").innerHTML = html + `<div class="kotak-rekom">${h.rekomendasi.join("<br>")}</div></div>`;
       return;
     }
-    html += `<p class="detail-sub" style="margin-top:12px">🌾 Fase <b>${h.fase.label}</b> · umur <b>${h.hst} HST</b>
+    html += `<p class="detail-sub" style="margin-top:12px">${I.tumbuh} Fase <b>${h.fase.label}</b> · umur <b>${h.hst} HST</b>
         (tanam ${tanggalPanjang(h.tanggalTanam)}) · hujan ${f(h.cuaca.p, 0)} mm · ET₀ ${f(h.cuaca.et0, 0)} mm
         <span class="kecil">(prediksi RF${skenarioAktif() ? " + skenario" : ""})</span></p>
       ${barSkor("H", h.H, 5, warnaH(h.H))}
-      ${barSkor("V", h.V, 5, "#60a5fa")}
-      ${barSkor("C", h.C, 5, "#4ade80")}
+      ${barSkor("V", h.V, 5, "#3b8db5")}
+      ${barSkor("C", h.C, 5, "#2f6b3a")}
       ${barSkor("R", h.R, 15, h.status.warna)}
-      <div class="kotak-rekom">${h.rekomendasi.map((r) => `<p>💡 ${r}</p>`).join("")}</div>
+      <div class="kotak-rekom">${h.rekomendasi.map((r) => `<p>${I.lampu}<span>${r}</span></p>`).join("")}</div>
       ${kotakPemicu(h)}
       ${matriksBahaya(R.skorIndeks(b.spi_rf), R.skorIndeks(b.spei_rf))}
       <details open>
@@ -322,7 +323,7 @@
   const teksPrakiraan = (pr) => (pr ? `${f(pr.bawah, 0)}–${f(pr.atas, 0)}` : "–");
 
   function ubinCuaca(ikon, label, nilai, satuan, sub) {
-    return `<div class="ubin-cuaca"><div class="ikon">${ikon}</div><div class="label-kecil">${label}</div>
+    return `<div class="ubin-cuaca">${I[ikon]}<div class="label-kecil">${label}</div>
       <div class="nilai-cuaca">${nilai}<small> ${satuan}</small></div>${sub ? `<div class="kecil">${sub}</div>` : ""}</div>`;
   }
 
@@ -330,14 +331,14 @@
     const b = keadaan.hasil[keadaan.pilihan].baris;
     $("judulCuaca").textContent = `· ${b.kunci} (${rentangTanggal(b.kunci)})`;
     $("kartuCuaca").innerHTML = [
-      ubinCuaca("🌧️", "Curah hujan P", f(b.p_obs, 0), "mm", `prediksi RF ${f(b.p_rf, 0)} mm`),
-      ubinCuaca("🌡️", "Suhu maks", f(b.tmax, 1), "°C"),
-      ubinCuaca("🌡️", "Suhu min", f(b.tmin, 1), "°C"),
-      ubinCuaca("💧", "Kelembapan RH", f(b.rh, 0), "%"),
-      ubinCuaca("🍃", "Angin u₂", f(b.u2, 2), "m/s"),
-      ubinCuaca("☀️", "Radiasi Rs", f(b.rs, 1), "MJ/m²/hari"),
-      ubinCuaca("♨️", "ET₀ (Penman-Monteith)", f(b.et0_obs, 0), "mm", `prediksi RF ${f(b.et0_rf, 0)} mm`),
-      ubinCuaca("⚖️", "Neraca D = P − ET₀", f(b.d_obs, 0), "mm", `prediksi RF ${f(b.d_rf, 0)} mm`),
+      ubinCuaca("hujan", "Curah hujan P", f(b.p_obs, 0), "mm", `prediksi RF ${f(b.p_rf, 0)} mm`),
+      ubinCuaca("suhu", "Suhu maks", f(b.tmax, 1), "°C"),
+      ubinCuaca("suhu", "Suhu min", f(b.tmin, 1), "°C"),
+      ubinCuaca("lembap", "Kelembapan RH", f(b.rh, 0), "%"),
+      ubinCuaca("angin", "Angin u₂", f(b.u2, 2), "m/s"),
+      ubinCuaca("terik", "Radiasi Rs", f(b.rs, 1), "MJ/m²/hari"),
+      ubinCuaca("uap", "ET₀ (Penman-Monteith)", f(b.et0_obs, 0), "mm", `prediksi RF ${f(b.et0_rf, 0)} mm`),
+      ubinCuaca("neraca", "Neraca D = P − ET₀", f(b.d_obs, 0), "mm", `prediksi RF ${f(b.d_rf, 0)} mm`),
     ].join("");
 
     const stasiun = b.p_stasiun != null ? `${f(b.p_stasiun, 0)} mm`
@@ -389,7 +390,7 @@
     const osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" });
     citra.addTo(peta);
     L.control.layers({ "Citra satelit": citra, "OpenStreetMap": osm }).addTo(peta);
-    L.circleMarker([K.lokasi.lat, K.lokasi.lon], { radius: 5, color: "#fff", fillColor: "#4ade80", fillOpacity: 1, weight: 2 })
+    L.circleMarker([K.lokasi.lat, K.lokasi.lon], { radius: 5, color: "#fff", fillColor: "#2f6b3a", fillOpacity: 1, weight: 2 })
       .bindTooltip("Titik data iklim NASA POWER").addTo(peta);
 
     poligonWilayah = L.polygon(window.DATA_LAHAN.koordinat, { weight: 3, color: "#fff", fillOpacity: 0.55 }).addTo(peta);
@@ -459,7 +460,7 @@
       return;
     }
     const delta = R.hitungPerubahanRisiko(awal.R, sim.R);
-    const warnaDelta = delta > 0.05 ? K.status[3].warna : delta < -0.05 ? K.status[0].warna : "#94a3b8";
+    const warnaDelta = delta > 0.05 ? K.status[3].warna : delta < -0.05 ? K.status[0].warna : "#56655b";
     $("hasilSimulasi").innerHTML = `
       <div class="hasil-kolom"><div class="label-kecil">R awal · ${awal.baris.kunci}</div>
         <div class="angka-sedang">${f(awal.R)}</div><span class="pil-status" style="background:${awal.status.warna}">${awal.status.nama}</span></div>
@@ -520,7 +521,7 @@
       const kiri = x.getPixelForValue(keadaan.indeksTanam);
       const kanan = x.getPixelForValue(keadaan.indeksTanam + JUMLAH - 1);
       chart.ctx.save();
-      chart.ctx.fillStyle = "rgba(74,222,128,0.09)";
+      chart.ctx.fillStyle = "rgba(47,107,58,0.10)";
       chart.ctx.fillRect(kiri, top, kanan - kiri, bottom - top);
       chart.ctx.restore();
     },
@@ -530,7 +531,7 @@
       const { top, bottom } = chart.chartArea;
       const ctx = chart.ctx;
       ctx.save();
-      ctx.strokeStyle = "rgba(74,222,128,0.95)";
+      ctx.strokeStyle = "rgba(47,107,58,0.9)";
       ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, bottom); ctx.stroke();
       ctx.restore();
@@ -541,11 +542,11 @@
     return {
       responsive: true, maintainAspectRatio: false, animation: { duration: 400 },
       interaction: { mode: "index", intersect: false },
-      plugins: { legend: { labels: { color: "#cbd5e1", boxWidth: 14 } } },
+      plugins: { legend: { labels: { color: "#1f2d24", boxWidth: 14 } } },
       scales: {
-        x: { ticks: { color: "#94a3b8", maxTicksLimit: 12 }, grid: { color: "rgba(148,163,184,0.08)" } },
-        y: { min: minY, max: maxY, title: { display: true, text: judulY, color: "#94a3b8" },
-             ticks: { color: "#94a3b8" }, grid: { color: "rgba(148,163,184,0.08)" } },
+        x: { ticks: { color: "#56655b", maxTicksLimit: 12 }, grid: { color: "rgba(31,45,36,0.08)" } },
+        y: { min: minY, max: maxY, title: { display: true, text: judulY, color: "#56655b" },
+             ticks: { color: "#56655b" }, grid: { color: "rgba(31,45,36,0.08)" } },
       },
       // Klik grafik di dalam area arsir → pilih baris tabel yang sesuai.
       onClick: (_e, elemen) => {
@@ -561,30 +562,30 @@
   }
 
   function siapkanGrafik() {
-    Chart.defaults.font.family = "Inter";
+    Chart.defaults.font.family = "Plus Jakarta Sans, Inter, sans-serif";
     const label = DATA.map((d) => d.kunci);
     grafik.spi = new Chart($("grafikSpi"), {
       type: "line",
       data: { labels: label, datasets: [
-        garis("SPI-3 observasi", DATA.map((d) => d.spi_obs), "#e2e8f0"),
-        garis("SPI-3 prediksi RF", DATA.map((d) => d.spi_rf), "#4ade80"),
-        garis(`Ambang kering (${f(K.ambangSpiKering)})`, DATA.map(() => K.ambangSpiKering), "#ef4444", { borderDash: [6, 5], borderWidth: 1.5, tension: 0 }),
+        garis("SPI-3 observasi", DATA.map((d) => d.spi_obs), "#1f2d24"),
+        garis("SPI-3 prediksi RF", DATA.map((d) => d.spi_rf), "#2f6b3a"),
+        garis(`Ambang kering (${f(K.ambangSpiKering)})`, DATA.map(() => K.ambangSpiKering), "#c53030", { borderDash: [6, 5], borderWidth: 1.5, tension: 0 }),
       ] },
       options: opsiGrafik("SPI-3"), plugins: [pluginPenanda],
     });
     grafik.spei = new Chart($("grafikSpei"), {
       type: "line",
       data: { labels: label, datasets: [
-        garis("SPEI-3 observasi", DATA.map((d) => d.spei_obs), "#e2e8f0"),
-        garis("SPEI-3 prediksi RF", DATA.map((d) => d.spei_rf), "#38bdf8"),
+        garis("SPEI-3 observasi", DATA.map((d) => d.spei_obs), "#1f2d24"),
+        garis("SPEI-3 prediksi RF", DATA.map((d) => d.spei_rf), "#3b8db5"),
       ] },
       options: opsiGrafik("SPEI-3"), plugins: [pluginPenanda],
     });
     grafik.h = new Chart($("grafikH"), {
       type: "line",
       data: { labels: label, datasets: [
-        garis("H observasi", DATA.map((d) => R.bahayaBaris(d, "obs")), "#e2e8f0", { stepped: true, tension: 0 }),
-        garis("H prediksi RF", DATA.map((d) => R.bahayaBaris(d, "rf")), "#fb923c", { stepped: true, tension: 0, borderDash: [4, 3] }),
+        garis("H observasi", DATA.map((d) => R.bahayaBaris(d, "obs")), "#1f2d24", { stepped: true, tension: 0 }),
+        garis("H prediksi RF", DATA.map((d) => R.bahayaBaris(d, "rf")), "#dd6b20", { stepped: true, tension: 0, borderDash: [4, 3] }),
       ] },
       options: opsiGrafik("Skor H (1–5)", 0.5, 5.5), plugins: [pluginPenanda],
     });
@@ -592,11 +593,11 @@
       type: "bar",
       data: { labels: label, datasets: [
         { type: "bar", label: "Hujan observasi (NASA POWER)", data: DATA.map((d) => d.p_obs),
-          backgroundColor: "rgba(56,189,248,0.45)", borderRadius: 3, order: 3 },
-        garis("Hujan prediksi RF", DATA.map((d) => d.p_rf), "#4ade80", { type: "line", order: 1 }),
-        garis("ET₀ prediksi RF", DATA.map((d) => d.et0_rf), "#fb923c", { type: "line", borderDash: [5, 4], order: 2 }),
-        garis("Normal BMKG 1991–2020", DATA.map((d) => normalBmkg(d.kunci)), "#e2e8f0", { type: "line", borderWidth: 1.2, borderDash: [2, 3], order: 2 }),
-        garis(`Ambang tanam (${K.ambangHujanTanam} mm)`, DATA.map(() => K.ambangHujanTanam), "#ef4444", { type: "line", borderDash: [6, 5], borderWidth: 1.2, tension: 0, order: 2 }),
+          backgroundColor: "rgba(59,141,181,0.35)", borderRadius: 3, order: 3 },
+        garis("Hujan prediksi RF", DATA.map((d) => d.p_rf), "#2f6b3a", { type: "line", order: 1 }),
+        garis("ET₀ prediksi RF", DATA.map((d) => d.et0_rf), "#dd6b20", { type: "line", borderDash: [5, 4], order: 2 }),
+        garis("Normal BMKG 1991–2020", DATA.map((d) => normalBmkg(d.kunci)), "#1f2d24", { type: "line", borderWidth: 1.2, borderDash: [2, 3], order: 2 }),
+        garis(`Ambang tanam (${K.ambangHujanTanam} mm)`, DATA.map(() => K.ambangHujanTanam), "#c53030", { type: "line", borderDash: [6, 5], borderWidth: 1.2, tension: 0, order: 2 }),
       ] },
       options: opsiGrafik("mm / dasarian", 0), plugins: [pluginPenanda],
     });
@@ -620,8 +621,8 @@
           const kiri = x.getPixelForValue(i0), kanan = x.getPixelForValue(i1);
           ctx.fillStyle = p.warna;
           ctx.fillRect(kiri, top, kanan - kiri, bottom - top);
-          ctx.fillStyle = "#94a3b8";
-          ctx.font = "600 11px Inter";
+          ctx.fillStyle = "#56655b";
+          ctx.font = "600 11px Plus Jakarta Sans, sans-serif";
           ctx.fillText(`${p.nama} ${p.dari}–${p.sampai}`, kiri + 6, top + 14);
         });
         ctx.restore();
@@ -629,15 +630,15 @@
     };
     const opsi = opsiGrafik("indeks (tanpa satuan)", -3.5, 3.5);
     delete opsi.onClick;
-    opsi.scales.x.ticks = { color: "#94a3b8", autoSkip: false, maxRotation: 0,
+    opsi.scales.x.ticks = { color: "#56655b", autoSkip: false, maxRotation: 0,
       callback: (i) => (label[i].endsWith("-01-I") && Number(label[i].slice(0, 4)) % 4 === 3 ? label[i].slice(0, 4) : "") };
     opsi.scales.x.grid = { display: false };
     grafik.riwayat = new Chart($("grafikRiwayat"), {
       type: "line",
       data: { labels: label, datasets: [
-        garis("SPI-3 observasi", H.map((d) => d.spi), "#4ade80", { borderWidth: 1.2, tension: 0 }),
-        garis("SPEI-3 observasi", H.map((d) => d.spei), "#38bdf8", { borderWidth: 1.2, tension: 0 }),
-        garis(`Ambang kering (${f(K.ambangSpiKering)})`, H.map(() => K.ambangSpiKering), "#ef4444", { borderDash: [6, 5], borderWidth: 1.2, tension: 0 }),
+        garis("SPI-3 observasi", H.map((d) => d.spi), "#2f6b3a", { borderWidth: 1.2, tension: 0 }),
+        garis("SPEI-3 observasi", H.map((d) => d.spei), "#3b8db5", { borderWidth: 1.2, tension: 0 }),
+        garis(`Ambang kering (${f(K.ambangSpiKering)})`, H.map(() => K.ambangSpiKering), "#c53030", { borderDash: [6, 5], borderWidth: 1.2, tension: 0 }),
       ] },
       options: opsi, plugins: [arsirPeriode],
     });
@@ -791,7 +792,7 @@
     if (!bolehLihat("rekapLaporan")) return;
     const daftar = bacaLaporan();
     if (!daftar.length) {
-      $("rekapLaporan").innerHTML = `<div class="kosong kecil">Belum ada laporan. Kirim laporan lewat formulir ④.</div>`;
+      $("rekapLaporan").innerHTML = `<div class="kosong kecil">Belum ada laporan. Kirim laporan lewat formulir Laporan lapangan.</div>`;
       return;
     }
     const banding = daftar.map((l) => R.bandingkanLaporan(l.statusPrediksi, l.tingkat));

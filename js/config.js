@@ -121,12 +121,12 @@ window.CONFIG = {
   // ---------------- Risiko & status (Subbab 3.4) ----------------
   // Ambil baris pertama yang "R < max".
   status: [
-    { max: 2,        nama: "Aman",    warna: "#22c55e" },
-    { max: 5,        nama: "Waspada", warna: "#facc15" },
-    { max: 10,       nama: "Siaga",   warna: "#fb923c" },
-    { max: Infinity, nama: "Awas",    warna: "#ef4444" },
+    { max: 2,        nama: "Aman",    warna: "#3aa36b" },
+    { max: 5,        nama: "Waspada", warna: "#f0b72f" },
+    { max: 10,       nama: "Siaga",   warna: "#f08a3e" },
+    { max: Infinity, nama: "Awas",    warna: "#e05252" },
   ],
-  statusBera: { nama: "Tidak ditanami", warna: "#64748b" },
+  statusBera: { nama: "Tidak ditanami", warna: "#9aa5ae" },
   hMinimumPengaman: 4, // jika H ≥ 4 → status minimal "Waspada"
 
   // ---------------- Rekomendasi (Subbab 3.5) ----------------

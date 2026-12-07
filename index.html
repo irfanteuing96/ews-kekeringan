@@ -9,14 +9,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="css/style.css?v=4" />
-  <link rel="stylesheet" href="css/petani.css?v=4" />
+  <link rel="stylesheet" href="css/style.css?v=6" />
+  <link rel="stylesheet" href="css/petani.css?v=6" />
 </head>
 <body>
   <!-- 1. HEADER -->
   <header class="header">
     <div class="header-judul">
-      <div class="logo">🌾</div>
+      <div class="logo" data-ikon="padi"></div>
       <div>
         <h1>Sistem Peringatan Dini Kekeringan Sawah</h1>
         <p class="subjudul">Kendari, Sulawesi Tenggara · prakiraan satu musim tanam (12 dasarian ≈ 4 bulan)</p>
@@ -24,12 +24,12 @@
     </div>
     <div class="kanan-header">
       <div class="lencana-grup">
-        <span class="lencana">✔ Data per dasarian</span>
-        <span class="lencana">✔ Model prediksi</span>
-        <span class="lencana">✔ Simulasi skenario</span>
+        <span class="lencana">Data per dasarian</span>
+        <span class="lencana">Model Random Forest</span>
+        <span class="lencana">Simulasi skenario</span>
       </div>
       <!-- Pengguna sasaran: tampilan berubah sesuai peran (prototipe, tanpa login) -->
-      <label class="pilih-peran">👤 <span class="teks-peran">Masuk sebagai</span>
+      <label class="pilih-peran"><span class="ikon-slot" data-ikon="pengguna"></span><span class="teks-peran">Masuk sebagai</span>
         <select id="inPeran"></select>
       </label>
       <div class="keterangan-peran" id="ketPeran"></div>
@@ -44,7 +44,7 @@
     <section class="grid-input" data-bagian="input">
       <form class="kartu" id="formLahan" autocomplete="off">
         <div class="kepala-kartu">
-          <h2>① Data lahan & waktu tanam</h2>
+          <h2><span class="no-langkah">1</span>Data lahan & waktu tanam</h2>
           <span class="petunjuk">isi lalu klik Generate</span>
         </div>
 
@@ -91,7 +91,7 @@
         </fieldset>
 
         <div class="baris-tombol">
-          <button type="submit" class="tombol tombol-utama">⚡ Generate prakiraan 12 dasarian</button>
+          <button type="submit" class="tombol tombol-utama"><span class="ikon-slot" data-ikon="hitung"></span>Generate prakiraan 12 dasarian</button>
           <span class="petunjuk" id="infoForm"></span>
         </div>
       </form>
@@ -133,7 +133,7 @@
     <section class="grid-tabel" data-bagian="tabel">
       <div class="kartu">
         <div class="kepala-kartu">
-          <h2>② Kondisi per dasarian <span class="redup" id="judulTabel"></span></h2>
+          <h2><span class="no-langkah">2</span>Kondisi per dasarian <span class="redup" id="judulTabel"></span></h2>
           <span class="petunjuk">klik baris untuk rincian</span>
         </div>
         <div class="wadah-tabel"><table class="tabel-prakiraan" id="tabelPrakiraan"></table></div>
@@ -174,8 +174,8 @@
     <section class="grid-simulasi">
       <div class="kartu" data-bagian="simulasi">
         <div class="kepala-kartu">
-          <h2>③ Simulasi skenario <span class="redup">· berlaku untuk ke-12 dasarian</span></h2>
-          <button class="tombol" id="tombolReset">↺ Reset</button>
+          <h2><span class="no-langkah">3</span>Simulasi skenario <span class="redup">· berlaku untuk ke-12 dasarian</span></h2>
+          <button class="tombol" id="tombolReset"><span class="ikon-slot" data-ikon="ulang"></span>Reset</button>
         </div>
         <div id="sliderSkenario" class="slider-skenario"></div>
         <div class="hasil-simulasi" id="hasilSimulasi"></div>
@@ -187,7 +187,7 @@
         </div>
         <div class="wa-layar">
           <div class="wa-kepala">
-            <div class="wa-avatar">🌾</div>
+            <div class="wa-avatar" data-ikon="padi"></div>
             <div><div class="wa-nama">EWS Kekeringan Kendari</div><div class="wa-sub">akun otomatis</div></div>
           </div>
           <div class="wa-isi"><div class="wa-bubble" id="pesanWa"></div></div>
@@ -199,7 +199,7 @@
     <section class="grid-laporan">
       <form class="kartu" id="formLaporan" data-bagian="laporan" autocomplete="off">
         <div class="kepala-kartu">
-          <h2>④ Laporan lapangan</h2>
+          <h2><span class="no-langkah">4</span>Laporan lapangan</h2>
           <span class="petunjuk">kondisi sawah sebenarnya</span>
         </div>
         <div class="form-grup">
@@ -218,7 +218,7 @@
         </div>
         <div class="kecil" id="lapCiri" style="margin-top:8px"></div>
         <div class="baris-tombol">
-          <button type="submit" class="tombol tombol-utama">📨 Kirim laporan</button>
+          <button type="submit" class="tombol tombol-utama"><span class="ikon-slot" data-ikon="kirim"></span>Kirim laporan</button>
           <span class="petunjuk" id="lapInfo"></span>
         </div>
       </form>
@@ -226,7 +226,7 @@
         <div class="kepala-kartu">
           <h2>Rekap laporan vs prediksi <span class="redup">· umpan balik untuk validasi model</span></h2>
           <div class="baris-tombol rapat" data-bagian="kelolaLaporan">
-            <button type="button" class="tombol" id="tombolEksporLaporan">⬇ Ekspor CSV</button>
+            <button type="button" class="tombol" id="tombolEksporLaporan"><span class="ikon-slot" data-ikon="unduh"></span>Ekspor CSV</button>
           </div>
         </div>
         <div id="rekapLaporan"></div>
@@ -263,11 +263,12 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <!-- Urutan penting: config → data → rumus → tampilan -->
-  <script src="js/config.js?v=4"></script>
-  <script src="js/data-hazard.js?v=4"></script>
-  <script src="js/data-lahan.js?v=4"></script>
-  <script src="js/rumus.js?v=4"></script>
-  <script src="js/app.js?v=4"></script>
-  <script src="js/petani.js?v=4"></script>
+  <script src="js/ikon.js?v=6"></script>
+  <script src="js/config.js?v=6"></script>
+  <script src="js/data-hazard.js?v=6"></script>
+  <script src="js/data-lahan.js?v=6"></script>
+  <script src="js/rumus.js?v=6"></script>
+  <script src="js/app.js?v=6"></script>
+  <script src="js/petani.js?v=6"></script>
 </body>
 </html>
