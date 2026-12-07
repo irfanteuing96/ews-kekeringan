@@ -144,6 +144,12 @@
     gambarSimulasi();
     gambarWa();
     tandaiGrafik();
+    kabarkanPerubahan();
+  }
+
+  // Beri tahu tampilan lain (js/petani.js) bahwa hasil berubah.
+  function kabarkanPerubahan() {
+    document.dispatchEvent(new CustomEvent("ews:ubah"));
   }
 
   function pilihBaris(i) {
@@ -155,6 +161,7 @@
     warnaiPeta();
     gambarSimulasi();
     tandaiGrafik();
+    kabarkanPerubahan();
   }
 
   // ===================================================================
@@ -686,7 +693,7 @@
   // Tiap elemen ber-atribut data-bagian ditampilkan hanya bila bagian itu
   // ada di daftar CONFIG.peran[...].bagian. Belum ada login (prototipe).
 
-  const KUNCI_PERAN = "ews-peran";
+  const KUNCI_PERAN = "ews-peran-v2"; // v2: tampilan awal kembali ke Petani
   let peranAktif = null;
 
   function siapkanPeran() {
@@ -704,11 +711,14 @@
   function terapkanPeran() {
     peranAktif = K.peran.find((p) => p.kode === $("inPeran").value);
     $("ketPeran").textContent = peranAktif.keterangan;
+    // Petani memakai tampilan sederhana (huruf besar, tema terang) dari js/petani.js.
+    document.body.classList.toggle("mode-petani", peranAktif.kode === "petani");
     document.querySelectorAll("[data-bagian]").forEach((el) => {
       el.hidden = !peranAktif.bagian.includes(el.dataset.bagian);
     });
     // Baris grid yang tinggal satu kartu → lebarkan penuh.
     document.querySelectorAll(".grid-simulasi, .grid-laporan, .grid-grafik, .grid-cuaca").forEach((grid) => {
+      if (grid.dataset.bagian) return; // grid yang punya data-bagian sendiri sudah diatur di atas
       const terlihat = [...grid.children].filter((el) => !el.hidden).length;
       grid.classList.toggle("satu-kolom", terlihat === 1);
       grid.hidden = terlihat === 0;
@@ -717,6 +727,7 @@
     if (petaLeaflet) setTimeout(() => petaLeaflet.invalidateSize(), 0);
     Object.values(grafik).forEach((g) => g.resize());
     gambarRekapLaporan();
+    kabarkanPerubahan();
   }
 
   const bolehLihat = (bagian) => peranAktif && peranAktif.bagian.includes(bagian);
@@ -912,6 +923,12 @@
     generate(); // langsung tampilkan hasil dari nilai awal form
     siapkanPeran();
   }
+
+  // Jembatan untuk tampilan petani (js/petani.js). Hanya membaca keadaan & memanggil fungsi yang sudah ada.
+  window.EWS = {
+    DATA, keadaan, rentangTanggal, tanggalPanjang, generate, pilihBaris, indeksPalingParah,
+    teksWa: () => $("pesanWa").textContent.replace(/\d{2}[.:]\d{2} ✓✓$/, "").trim(),
+  };
 
   document.addEventListener("DOMContentLoaded", mulai);
 })();

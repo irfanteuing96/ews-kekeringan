@@ -36,7 +36,7 @@ Lokasi: satu wilayah sawah di Kendari, Sulawesi Tenggara (titik data iklim −4,
 
    | Peran | Yang terlihat |
    |---|---|
-   | Petani | form lahan, ringkasan, tabel + saran, data cuaca, WA, kirim laporan |
+   | Petani (tampilan awal) | tampilan khusus petani (`js/petani.js`, `css/petani.css`): tema terang, huruf & tombol besar, status musim tanam, saran dengan bahasa sehari-hari, kalender 12 kotak, tombol bagikan ke WhatsApp, lapor kondisi sawah, ubah data sawah lewat pilihan sederhana |
    | Kelompok Tani / P3A | + simulasi skenario (atur giliran air) |
    | Penyuluh | + grafik SPI/SPEI/H, riwayat SPI/SPEI 1991–2023, rekap laporan |
    | Administrator | semua, + kinerja model, hapus/ekspor laporan |

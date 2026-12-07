@@ -173,8 +173,8 @@ window.CONFIG = {
   // belum ada login/kata sandi. Kunci "bagian" = atribut data-bagian di index.html.
   peran: [
     { kode: "petani",   nama: "Petani",
-      bagian: ["input", "ringkasan", "tabel", "cuaca", "wa", "laporan"],
-      keterangan: "Isi data lahan, baca status & saran, kirim laporan kondisi sawah." },
+      bagian: ["petani"],
+      keterangan: "Tampilan sederhana: status sawah, saran, dan lapor kondisi sawah." },
     { kode: "p3a",      nama: "Kelompok Tani / P3A",
       bagian: ["input", "ringkasan", "tabel", "cuaca", "simulasi", "wa", "laporan"],
       keterangan: "Atur giliran air: + simulasi skenario pasokan, embung, pompa." },
@@ -185,7 +185,7 @@ window.CONFIG = {
       bagian: ["input", "ringkasan", "tabel", "cuaca", "riwayat", "simulasi", "wa", "grafik", "kinerja", "laporan", "rekapLaporan", "kelolaLaporan"],
       keterangan: "Semua bagian: + kinerja model, hapus & ekspor laporan." },
   ],
-  peranAwal: "admin",
+  peranAwal: "petani", // tampilan pertama kali dibuka
 
   // ---------------- Laporan lapangan (umpan balik → validasi model) ----------------
   // Kondisi sawah yang dilihat langsung di lapangan. "tingkat" disamakan dengan

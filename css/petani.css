@@ -1,0 +1,143 @@
+/* =====================================================================
+   petani.css — tampilan PETANI: tema terang (mudah dibaca di luar ruangan),
+   huruf besar, tombol besar, satu kolom. Hanya aktif bila body.mode-petani.
+   ===================================================================== */
+
+body.mode-petani {
+  --p-latar: #f4f6ef;
+  --p-kartu: #ffffff;
+  --p-teks: #1c2a1e;
+  --p-redup: #55645a;
+  --p-garis: #dfe6d8;
+  --p-hijau: #1f7a3a;
+  --p-hijau-muda: #e5f3e8;
+  background: var(--p-latar);
+  color: var(--p-teks);
+  font-size: 18px;
+}
+
+/* Header jadi sederhana */
+body.mode-petani .header { padding: 16px 18px 6px; max-width: 760px; }
+body.mode-petani .header h1 { font-size: 22px; color: var(--p-teks); }
+body.mode-petani .subjudul,
+body.mode-petani .lencana-grup,
+body.mode-petani .keterangan-peran { display: none; }
+body.mode-petani .logo { width: 48px; height: 48px; font-size: 26px; }
+body.mode-petani .pilih-peran { color: var(--p-redup); font-size: 15px; }
+body.mode-petani .pilih-peran .teks-peran { display: none; }
+body.mode-petani .pilih-peran select {
+  font-size: 16px; padding: 10px 12px; border-radius: 12px; min-height: 48px;
+  background: var(--p-kartu); color: var(--p-teks); border: 2px solid var(--p-garis);
+}
+body.mode-petani .kontainer { max-width: 760px; padding: 8px 16px 24px; }
+body.mode-petani .footer { color: var(--p-redup); font-size: 13px; max-width: 760px; }
+
+/* ---------- Bagian umum ---------- */
+.petani { display: grid; gap: 18px; }
+.p-sapa-judul { font-size: 28px; font-weight: 800; }
+.p-sapa-sub { font-size: 18px; color: var(--p-redup); margin-top: 4px; }
+
+.p-kartu {
+  background: var(--p-kartu); border: 2px solid var(--p-garis); border-radius: 22px;
+  padding: 20px; box-shadow: 0 4px 14px rgba(28, 42, 30, 0.06);
+}
+.p-judul { font-size: 22px; font-weight: 800; margin: 0 0 12px; color: var(--p-teks); }
+.p-petunjuk { margin: -4px 0 14px; color: var(--p-redup); font-size: 17px; }
+.p-catatan { color: var(--p-redup); font-size: 15px; text-align: center; margin: 4px 8px 0; }
+
+/* ---------- Status besar ---------- */
+.p-status {
+  display: flex; gap: 18px; align-items: center; padding: 24px 22px; border-radius: 26px;
+  background: color-mix(in srgb, var(--warna) 22%, white);
+  border: 4px solid var(--warna);
+}
+.p-status-ikon { font-size: 64px; line-height: 1; }
+.p-status-label { font-size: 17px; font-weight: 700; color: var(--p-redup); text-transform: uppercase; letter-spacing: 0.5px; }
+.p-status-judul { font-size: 44px; font-weight: 900; line-height: 1.05; letter-spacing: -0.5px; }
+.p-status-kalimat { font-size: 20px; font-weight: 600; margin-top: 6px; }
+.p-status-kapan { font-size: 18px; margin-top: 10px; }
+
+/* ---------- Saran ---------- */
+.p-aksi { margin: 0; padding-left: 28px; display: grid; gap: 12px; }
+.p-aksi li { font-size: 20px; line-height: 1.45; padding-left: 4px; }
+.p-aksi li::marker { font-weight: 800; color: var(--p-hijau); }
+
+/* ---------- Kalender 12 kotak ---------- */
+.p-kalender { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.p-kotak {
+  display: grid; justify-items: center; gap: 4px; padding: 12px 6px; min-height: 112px;
+  border-radius: 18px; border: 3px solid transparent; cursor: pointer; font: inherit; color: var(--p-teks);
+  background: color-mix(in srgb, var(--warna) 30%, white);
+}
+.p-kotak.terpilih { border-color: var(--p-teks); box-shadow: 0 0 0 3px #fff inset; }
+.p-kotak:focus-visible { outline: 4px solid var(--p-hijau); outline-offset: 2px; }
+.p-kotak-tgl { font-size: 15px; font-weight: 700; }
+.p-kotak-ikon { font-size: 30px; line-height: 1.1; }
+.p-kotak-status { font-size: 16px; font-weight: 800; }
+.p-legenda { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 12px 0 0; font-size: 16px; color: var(--p-redup); }
+
+.p-detail {
+  margin-top: 16px; padding: 18px; border-radius: 18px;
+  border-left: 10px solid var(--warna); background: #f7f9f4;
+}
+.p-detail-tgl { font-size: 18px; color: var(--p-redup); font-weight: 600; }
+.p-detail-status { font-size: 28px; font-weight: 900; }
+.p-detail-baris { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+.p-info { display: flex; gap: 10px; align-items: center; font-size: 30px; }
+.p-info span { font-size: 18px; font-weight: 700; display: grid; }
+.p-info small { font-size: 15px; font-weight: 500; color: var(--p-redup); }
+.p-detail-saran { margin: 0; padding-left: 24px; display: grid; gap: 8px; }
+.p-detail-saran li { font-size: 18px; line-height: 1.45; }
+
+/* ---------- Tombol besar ---------- */
+.p-tombol-grup { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.p-tombol {
+  display: flex; align-items: center; justify-content: center; gap: 8px; text-align: center;
+  min-height: 64px; padding: 14px 18px; border-radius: 18px; border: none; cursor: pointer;
+  font: inherit; font-size: 19px; font-weight: 800; text-decoration: none;
+}
+.p-tombol:focus-visible { outline: 4px solid #0f172a; outline-offset: 2px; }
+.p-tombol-wa { background: #25d366; color: #073b1c; }
+.p-tombol-lapor { background: #fff; color: var(--p-teks); border: 3px solid var(--p-garis); }
+.p-tombol-utama { width: 100%; margin-top: 16px; background: var(--p-hijau); color: #fff; }
+.p-tombol:active { transform: scale(0.98); }
+
+/* ---------- Pilihan (tombol besar) ---------- */
+.p-label { display: grid; gap: 8px; font-size: 18px; font-weight: 700; margin: 16px 0 8px; }
+.petani .p-input {
+  font: inherit; font-size: 19px; min-height: 56px; padding: 10px 14px; border-radius: 14px;
+  border: 2px solid var(--p-garis); background: #fff; color: var(--p-teks); font-weight: 500;
+}
+.petani .p-input:focus { outline: 3px solid var(--p-hijau); border-color: var(--p-hijau); }
+.p-pilihan { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.p-pilihan-lapor { grid-template-columns: 1fr 1fr; }
+.p-opsi {
+  display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 68px; padding: 10px;
+  border-radius: 16px; border: 3px solid var(--p-garis); background: #fff; cursor: pointer;
+  font: inherit; color: var(--p-teks); text-align: center;
+}
+.p-opsi.aktif { border-color: var(--p-hijau); background: var(--p-hijau-muda); box-shadow: 0 0 0 2px var(--p-hijau) inset; }
+.p-opsi:focus-visible { outline: 4px solid var(--p-hijau); outline-offset: 2px; }
+.p-opsi-ikon { font-size: 34px; }
+.p-opsi-label { font-size: 19px; font-weight: 800; }
+.p-opsi-sub { font-size: 15px; color: var(--p-redup); line-height: 1.3; }
+
+.p-pesan { font-size: 18px; font-weight: 700; margin-top: 12px; min-height: 1em; }
+.p-pesan.berhasil { color: var(--p-hijau); }
+.p-pesan.salah { color: #b42318; }
+
+/* Kartu "Data sawah saya" bisa dibuka-tutup */
+.p-lipat summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; margin: 0; }
+.p-lipat summary::-webkit-details-marker { display: none; }
+.p-lipat[open] summary { margin-bottom: 8px; }
+.p-ubah { font-size: 18px; color: var(--p-hijau); font-weight: 800; }
+.p-lipat[open] .p-ubah { visibility: hidden; }
+
+/* ---------- Layar HP ---------- */
+@media (max-width: 520px) {
+  body.mode-petani .header h1 { font-size: 19px; }
+  .p-status { flex-direction: column; text-align: center; }
+  .p-status-judul { font-size: 40px; }
+  .p-tombol-grup, .p-detail-baris { grid-template-columns: 1fr; }
+  .p-kotak-tgl { font-size: 14px; }
+}
