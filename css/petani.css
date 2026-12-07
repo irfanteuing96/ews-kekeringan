@@ -162,13 +162,13 @@ body.mode-petani .footer { color: var(--tinta-redup); font-size: 13px; max-width
 .p-tombol-penuh { width: 100%; margin-top: 18px; }
 
 /* ---------- Pilihan & isian ---------- */
-.p-label { display: block; font-size: 18px; font-weight: 800; margin: 22px 0 10px; }
+.petani .p-label { display: block; font-size: 18px; font-weight: 800; margin: 22px 0 10px; }
 .petani .p-input {
   width: 100%; font: inherit; font-size: 18px; font-weight: 600; min-height: 56px; padding: 10px 14px;
   border-radius: 14px; border: 2px solid var(--garis); background: var(--permukaan); color: var(--tinta);
 }
 .petani .p-input:focus { outline: 3px solid var(--air); outline-offset: 1px; border-color: var(--air); }
-.p-pilihan { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.p-pilihan { display: grid; grid-template-columns: repeat(var(--kolom, 2), 1fr); gap: 10px; }
 .p-pilihan-lapor { grid-template-columns: 1fr 1fr; }
 .p-opsi {
   font: inherit; color: var(--tinta); cursor: pointer; text-align: center;
@@ -211,3 +211,6 @@ body.mode-petani .footer { color: var(--tinta-redup); font-size: 13px; max-width
   .p-bulan-nama { display: flex; gap: 6px; align-items: baseline; }
   .p-status-teks { padding: 22px 20px 4px; }
 }
+
+.p-tanam-info { margin: 8px 0 0 !important; font-size: 15px; }
+.petani input[type="date"].p-input { appearance: none; -webkit-appearance: none; display: block; }

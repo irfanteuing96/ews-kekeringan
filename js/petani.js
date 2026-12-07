@@ -162,8 +162,9 @@
 
       <details class="p-blok p-lipat" id="pKartuData">
         <summary><span class="p-judul">Data sawah saya</span><span class="p-ubah">${IKON.ubah}<span>Ubah</span></span></summary>
-        <label class="p-label" for="pTanam">Kapan mulai tanam?</label>
-        <select id="pTanam" class="p-input"></select>
+        <label class="p-label" for="pTanam">Tanggal mulai tanam</label>
+        <input type="date" id="pTanam" class="p-input" />
+        <p class="p-petunjuk p-tanam-info" id="pTanamInfo"></p>
         <div id="pPilihanData"></div>
         <button type="button" class="p-tombol p-tombol-utama p-tombol-penuh" id="pHitung">Hitung ulang perkiraan</button>
         <p class="p-pesan" id="pInfoData" role="status"></p>
@@ -172,8 +173,21 @@
       <p class="p-catatan">Perkiraan ini dari data cuaca dan model komputer, jadi bisa berbeda dengan kenyataan.
         Tetap cek sawah Anda dan tanyakan ke penyuluh.</p>`;
 
-    $("pTanam").innerHTML = [...$("inDasarianTanam").options].map((o) =>
-      `<option value="${o.value}">${E.rentangTanggal(E.DATA[Number(o.value)].kunci)}</option>`).join("");
+    // Tanggal tanam: petani memilih tanggal di kalender, sistem mencari dasarian (10 harian) yang memuatnya.
+    const opsiTanam = [...$("inDasarianTanam").options].map((o) => Number(o.value));
+    const awal = tanggalAwalDasarian(E.DATA[opsiTanam[0]].kunci);
+    const akhirKunci = E.DATA[opsiTanam[opsiTanam.length - 1]].kunci;
+    $("pTanam").min = keIso(awal);
+    $("pTanam").max = keIso(tanggalAkhirDasarian(akhirKunci));
+    $("pTanam").addEventListener("change", () => {
+      const i = indeksDariTanggal($("pTanam").value);
+      if (i === null) {
+        $("pTanamInfo").textContent = `Pilih tanggal antara ${tanggalPendek(awal)} dan ${tanggalPendek(tanggalAkhirDasarian(akhirKunci))}.`;
+        return;
+      }
+      tulisInfoTanam(i);
+      $("pInfoData").textContent = "Tekan “Hitung ulang perkiraan” untuk melihat hasil baru.";
+    });
 
     $("pPilihKondisi").innerHTML = K.kondisiLapangan.map((k, i) => `
       <button type="button" class="p-opsi p-opsi-ikon" data-kondisi="${k.tingkat}" aria-pressed="false">
@@ -203,7 +217,7 @@
   function gambarPilihanData() {
     $("pPilihanData").innerHTML = Object.entries(PILIHAN).map(([kunci, kel]) => `
       <p class="p-label">${kel.judul}</p>
-      <div class="p-pilihan" data-kelompok="${kunci}" role="group" aria-label="${kel.judul}">
+      <div class="p-pilihan" data-kelompok="${kunci}" role="group" aria-label="${kel.judul}" style="--kolom:${kel.daftar.length === 4 ? 2 : kel.daftar.length}">
         ${kel.daftar.map((p, i) => `
           <button type="button" class="p-opsi ${pilihan[kunci] === i ? "aktif" : ""}" data-i="${i}" aria-pressed="${pilihan[kunci] === i}">
             <span class="p-opsi-label">${p.label}</span>${p.sub ? `<span class="p-opsi-sub">${p.sub}</span>` : ""}
@@ -230,6 +244,32 @@
     return isi.length ? `<li><b>${kepala}.</b> ${sisa.charAt(0).toUpperCase() + sisa.slice(1)}</li>` : `<li>${s}</li>`;
   }
 
+  // ---------- Tanggal tanam ↔ dasarian ----------
+  // Dasarian: tanggal 1–10 = I, 11–20 = II, 21–akhir bulan = III.
+  const ROMAWI = ["I", "II", "III"];
+  const keIso = (t) => `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+  const tanggalPendek = (t) => t.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+  function tanggalAwalDasarian(kunci) {
+    const [th, bl, ke] = kunci.split("-");
+    return new Date(Number(th), Number(bl) - 1, [1, 11, 21][ROMAWI.indexOf(ke)]);
+  }
+  function tanggalAkhirDasarian(kunci) {
+    const [th, bl, ke] = kunci.split("-");
+    return ke === "III" ? new Date(Number(th), Number(bl), 0) : new Date(Number(th), Number(bl) - 1, ke === "I" ? 10 : 20);
+  }
+  // "2026-11-14" → indeks dasarian tanam di DATA (null bila di luar pilihan yang tersedia)
+  function indeksDariTanggal(iso) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || "")) return null;
+    const [th, bl, hr] = iso.split("-").map(Number);
+    const kunci = `${th}-${String(bl).padStart(2, "0")}-${ROMAWI[hr <= 10 ? 0 : hr <= 20 ? 1 : 2]}`;
+    const i = E.DATA.findIndex((d) => d.kunci === kunci);
+    const boleh = [...$("inDasarianTanam").options].some((o) => Number(o.value) === i);
+    return i >= 0 && boleh ? i : null;
+  }
+  function tulisInfoTanam(i) {
+    $("pTanamInfo").textContent = `Dihitung untuk periode ${E.rentangTanggal(E.DATA[i].kunci)} (10 harian).`;
+  }
+
   // Kelas warna status untuk CSS (aman, waspada, siaga, awas, bera)
   const kelasStatus = (nama) => (nama === "Tidak ditanami" ? "bera" : nama.toLowerCase());
 
@@ -243,7 +283,9 @@
     const rawan = hasil.filter((h) => h.status.nama === parah.status.nama && !h.bera);
 
     $("pNama").textContent = k.lahan.nama.replace(/^Hamparan Sawah\s+/i, "");
-    $("pTanam").value = k.indeksTanam;
+    // Isi tanggal tanam hanya bila tanggal yang tertulis bukan di dasarian yang sedang dihitung.
+    if (indeksDariTanggal($("pTanam").value) !== k.indeksTanam) $("pTanam").value = keIso(tanggalAwalDasarian(E.DATA[k.indeksTanam].kunci));
+    tulisInfoTanam(k.indeksTanam);
 
     // 1. Status musim ini + gambar genangan sawah
     const aman = parah.status.nama === "Aman";
@@ -312,7 +354,12 @@
   // ---------- Aksi ----------
   function hitungUlang() {
     const isi = (kel) => PILIHAN[kel].daftar[pilihan[kel]].nilai;
-    $("inDasarianTanam").value = $("pTanam").value;
+    const iTanam = indeksDariTanggal($("pTanam").value);
+    if (iTanam === null) {
+      $("pInfoData").textContent = "Tanggal tanam belum benar. Pilih tanggal di kalender.";
+      return;
+    }
+    $("inDasarianTanam").value = iTanam;
     $("inAwc").value = ""; // pakai jenis tanah
     $("inAwc").dispatchEvent(new Event("change"));
     $("inTekstur").value = isi("tanah");
